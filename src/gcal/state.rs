@@ -2,8 +2,8 @@
 //!
 //! Uses content-based hashing to track tasks even when line numbers change.
 
-use patto::parser::Deadline;
 use chrono::{DateTime, Utc};
+use patto::parser::Deadline;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
