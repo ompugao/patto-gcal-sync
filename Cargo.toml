@@ -1,0 +1,50 @@
+[package]
+name = "patto-gcal-sync"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Google Calendar synchronization for Patto note-taking system"
+repository = "https://github.com/ompugao/patto-gcal-sync"
+authors = ["Shohei Fujii <fujii.shohei@gmail.com>"]
+
+[dependencies]
+# Patto library for parsing .pn files
+patto = "0.3.0"
+
+# Google Calendar API
+google-calendar3 = "5.0.5"
+
+# Async runtime
+tokio = { version = "1.17.0", features = ["full"] }
+
+# CLI
+clap = { version = "4.5.17", features = ["derive"] }
+
+# Serialization
+serde = { version = "1.0.215", features = ["derive"] }
+serde_json = "1.0.128"
+toml = "0.8.19"
+
+# Time handling
+time = { version = "0.3", features = ["formatting"] }
+chrono = { version = "0.4.38", features = ["serde"] }
+
+# Logging
+log = "0.4.22"
+simplelog = "0.12.2"
+
+# Error handling
+anyhow = "1.0.88"
+thiserror = "1.0.63"
+
+# HTTP client for OAuth
+reqwest = { version = "0.12.7", features = ["json"] }
+
+# Utilities
+dirs = "5.0"
+hex = "0.4"
+strsim = "0.11"
+
+[[bin]]
+name = "patto-gcal-sync"
+path = "src/main.rs"
