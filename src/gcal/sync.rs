@@ -4,7 +4,7 @@ use crate::gcal::auth::get_access_token;
 use crate::gcal::config::GcalConfig;
 use crate::gcal::event_mapper::{task_to_event, PattoTask};
 use crate::gcal::state::{create_fingerprint, similarity, MatchConfidence, SyncState, SyncedTask};
-use crate::parser::{parse_text, AstNode, AstNodeKind, Property, Span, TaskStatus};
+use patto::parser::{parse_text, AstNode, AstNodeKind, Deadline, Property, Span, TaskStatus};
 use anyhow::{Context, Result};
 use chrono::Utc;
 use std::path::Path;
@@ -279,7 +279,7 @@ impl GcalSync {
 
             // Check if this task has an uninterpretable (no) deadline
             let has_no_due_date =
-                matches!(task.deadline, crate::parser::Deadline::Uninterpretable(_));
+                matches!(task.deadline, Deadline::Uninterpretable(_));
 
             // Try exact match by content hash
             if let Some(synced) = self.state.find_by_hash(content_hash) {

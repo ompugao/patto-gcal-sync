@@ -2,7 +2,7 @@
 
 use crate::gcal::config::GcalConfig;
 use crate::gcal::state::TaskFingerprint;
-use crate::parser::{Deadline, Span, TaskStatus};
+use patto::parser::{Deadline, Span, TaskStatus};
 use chrono::{DateTime, TimeZone, Utc};
 
 /// Represents a Patto task ready for sync

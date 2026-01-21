@@ -2,7 +2,7 @@
 //!
 //! Uses content-based hashing to track tasks even when line numbers change.
 
-use crate::parser::Deadline;
+use patto::parser::Deadline;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
